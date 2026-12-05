@@ -6,6 +6,17 @@ submenu: release-notes
 ---
 
 
+### 7.13.1
+released on 2026-12-05
+* [1517](https://github.com/javers/javers/pull/1517)
+    Security fix [GHSA-w3gf-93p4-vvhx](https://github.com/javers/javers/security/advisories/GHSA-w3gf-93p4-vvhx):
+    SQL injection in `withChangedProperty()` / `withChangedPropertyIn()` in `JaversSqlRepository`.
+    Reported, with a suggested fix, by [waydeshi](https://github.com/waydeshi).
+* [1518](https://github.com/javers/javers/pull/1518)
+    Security fix [GHSA-vh8f-h95w-xqr6](https://github.com/javers/javers/security/advisories/GHSA-vh8f-h95w-xqr6):
+    regex injection in `byAuthorLikeIgnoreCase()` / `withCommitPropertyLike()` in `MongoRepository`.
+    Reported, with a suggested fix, by [waydeshi](https://github.com/waydeshi).
+
 ### 7.13.0
 released on 2026-11-22
 * [1505](https://github.com/javers/javers/issues/1505)
