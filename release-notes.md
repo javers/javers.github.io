@@ -6,6 +6,19 @@ submenu: release-notes
 ---
 
 
+### 7.13.2
+released on 2026-12-08
+* [1519](https://github.com/javers/javers/pull/1519)
+    Security fix [GHSA-pqg6-rwfq-j83p](https://github.com/javers/javers/security/advisories/GHSA-pqg6-rwfq-j83p):
+    `withCommitIds()` / `withCommitId()` dropped the query scope (instance, class) in `MongoRepository`.
+    Reported, with a suggested fix, by [waydeshi](https://github.com/waydeshi).
+* [1519](https://github.com/javers/javers/pull/1519)
+    Security fix [GHSA-j997-pc49-3rr8](https://github.com/javers/javers/security/advisories/GHSA-j997-pc49-3rr8):
+    unfiltered Java deserialization of the head id in `JaversRedisRepository`.
+    The fix is in the source and will ship with the next release of `javers-persistence-redis`
+    (the last published version, 7.8.0, is affected).
+    Reported by [waydeshi](https://github.com/waydeshi).
+
 ### 7.13.1
 released on 2026-12-05
 * [1517](https://github.com/javers/javers/pull/1517)
