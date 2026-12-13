@@ -6,6 +6,13 @@ submenu: release-notes
 ---
 
 
+### 7.13.3
+released on 2026-12-13
+* [1520](https://github.com/javers/javers/issues/1520)
+    Updated ClassGraph to 4.8.201. `JaversBuilder.withPackagesToScan()` now uses
+    `acceptPackages()` instead of the deprecated `whitelistPackages()` and closes the ClassGraph `ScanResult`.
+    Contributed by [RainerGanss](https://github.com/RainerGanss).
+
 ### 7.13.2
 released on 2026-12-08
 * [1519](https://github.com/javers/javers/pull/1519)
