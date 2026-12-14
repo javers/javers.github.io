@@ -6,6 +6,28 @@ submenu: release-notes
 ---
 
 
+### <font color="red">7.14.0</font>
+released on 2026-12-14
+* [1524](https://github.com/javers/javers/pull/1524)
+  **Aligned all dependency versions with Spring Boot 4.1.1**<br/>
+
+```groovy
+springVersion           =7.0.9
+springBootVersion       =4.1.1
+springDataCommonsVersion=4.1.1
+springDataMongoVersion  =5.1.1
+springSecurityVersion   =7.1.1
+mongoDbDriverVersion    =5.8.1
+hibernateVersion        =7.4.5.Final
+guavaVersion            =33.5.0-jre
+gsonVersion             =2.13.2
+classgraphVersion       =4.8.201
+aspectjweaverVersion    =1.9.25.1
+```
+
+* [1523](https://github.com/javers/javers/pull/1523)
+  Dependency versions are now managed by the Spring Boot BOM.
+
 ### 7.13.3
 released on 2026-12-13
 * [1520](https://github.com/javers/javers/issues/1520)
