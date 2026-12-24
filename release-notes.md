@@ -6,6 +6,18 @@ submenu: release-notes
 ---
 
 
+### 7.14.1
+released on 2026-12-24
+* [1528](https://github.com/javers/javers/pull/1528)
+    `commit()` now uses the registered custom comparators to decide whether to save a new snapshot,
+    the same way as the diff does. Previously, it used `equals()`, so a change could be missing from the history,
+    or a snapshot could be saved without any change.
+    Values inside collections are still compared with `equals()`.
+* [735](https://github.com/javers/javers/issues/735)
+    Fixed a `java.util.Date` property marked as changed in a snapshot
+    when the same `java.sql.Timestamp` value was committed again.
+    Contributed by [Claniel](https://github.com/Claniel).
+
 ### <font color="red">7.14.0</font>
 released on 2026-12-14
 * [1524](https://github.com/javers/javers/pull/1524)
