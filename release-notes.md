@@ -8,12 +8,12 @@ submenu: release-notes
 
 ### 7.14.2
 released on 2026-12-25
-* [934](https://github.com/javers/javers/issues/934),
-  [1174](https://github.com/javers/javers/issues/1174)
-    Fixed the "already exists" error on the second application start,
+* [934](https://github.com/javers/javers/issues/934)
+    Fixed the "Relation already exists" error on the second application start,
     when `sqlSchema` is not set and JaVers tables are in the current schema of the database connection,
     other than the default one. For example, on PostgreSQL with `currentSchema` in the JDBC URL,
     or on Oracle with a user other than `SYSTEM`.
+    Issue [1174](https://github.com/javers/javers/issues/1174) is a duplicate of this one.
 * [1202](https://github.com/javers/javers/issues/1202)
     Fixed `InaccessibleObjectException` thrown on Java 16+ when committing an object with a `ZoneId` property.
     `ZoneId` is now saved in JSON as a plain string, for example `"Europe/Paris"`.
