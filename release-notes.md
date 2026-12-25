@@ -6,6 +6,15 @@ submenu: release-notes
 ---
 
 
+### 7.14.2
+released on 2026-12-25
+* [934](https://github.com/javers/javers/issues/934),
+  [1174](https://github.com/javers/javers/issues/1174)
+    Fixed the "already exists" error on the second application start,
+    when `sqlSchema` is not set and JaVers tables are in the current schema of the database connection,
+    other than the default one. For example, on PostgreSQL with `currentSchema` in the JDBC URL,
+    or on Oracle with a user other than `SYSTEM`.
+
 ### 7.14.1
 released on 2026-12-24
 * [1528](https://github.com/javers/javers/pull/1528)
