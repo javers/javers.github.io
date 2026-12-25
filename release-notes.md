@@ -14,6 +14,12 @@ released on 2026-12-25
     when `sqlSchema` is not set and JaVers tables are in the current schema of the database connection,
     other than the default one. For example, on PostgreSQL with `currentSchema` in the JDBC URL,
     or on Oracle with a user other than `SYSTEM`.
+* [1202](https://github.com/javers/javers/issues/1202)
+    Fixed `InaccessibleObjectException` thrown on Java 16+ when committing an object with a `ZoneId` property.
+    `ZoneId` is now saved in JSON as a plain string, for example `"Europe/Paris"`.
+    If your database has `ZoneId` values saved in the old form, `{"id":"Europe/Paris"}`,
+    the first commit after the upgrade shows one extra change on that property.
+    Contributed by [Beehtrix](https://github.com/Beehtrix).
 
 ### 7.14.1
 released on 2026-12-24
