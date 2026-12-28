@@ -53,7 +53,7 @@ db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 
   or extend `Change` directly. Custom comparators which create `PropertyChange`s
   from the given `PropertyChangeMetadata` are not affected.
 * **Java serialization.** JaVers objects, like `Changes`, serialized with Java serialization in an older version, for example in a cache,
-  can't be read in 8.0. Clear such a cache when you upgrade. Data in JaversRepository is not affected.
+  can't be read in 8.0.0. Clear such a cache when you upgrade. Data in JaversRepository is not affected.
 
 ### 7.14.2
 released on 2026-12-25
