@@ -56,8 +56,6 @@ db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 
 * **MongoDB, order of results.** If you use sequential commit ids (the default),
   the order can change when commit dates and commit ids disagree,
   for example when several servers have different clocks.
-* **JSON.** A `Change` serialized to JSON has a new field, `snapshotVersionAfterChange`.
-  It matters only if you compare this JSON or parse it strictly.
 * **Java serialization.** JaVers objects, like `Changes`, serialized with Java serialization in an older version, for example in a cache,
   can't be read in 8.0.0. Clear such a cache when you upgrade. Data in JaversRepository is not affected.
 
