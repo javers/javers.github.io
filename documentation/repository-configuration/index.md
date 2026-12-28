@@ -235,6 +235,67 @@ JaVers has a basic schema-create implementation.
 If a table is missing, JaVers simply creates it, together with a sequence and indexes.
 There’s no schema-update, so if you drop a column, index or sequence, it wouldn’t be recreated automatically.
 
+<h3 id="snapshot-state-column-type">Snapshot state column type</h3>
+The state of a domain object is saved as JSON in the `state` column of the `jv_snapshot` table.
+The default type of this column depends on the SQL dialect:
+
+<div style="overflow:auto;">
+<table class="table" width="100%" style='word-wrap: break-word; font-family: monospace;'>
+<tr>
+    <th>Database name</th>
+    <th>DialectName</th>
+    <th>Default type of the state column</th>
+</tr>
+<tr>
+    <td>H2</td>
+    <td>H2</td>
+    <td>TEXT</td>
+</tr>
+<tr>
+    <td>PostgreSQL</td>
+    <td>POSTGRES</td>
+    <td>TEXT</td>
+</tr>
+<tr>
+    <td>MySQL, MariaDB</td>
+    <td>MYSQL</td>
+    <td>TEXT (max 64 KB)</td>
+</tr>
+<tr>
+    <td>Oracle</td>
+    <td>ORACLE</td>
+    <td>CLOB</td>
+</tr>
+<tr>
+    <td>Microsoft SQL Server</td>
+    <td>MSSQL</td>
+    <td>VARCHAR(MAX)</td>
+</tr>
+</table>
+</div>
+
+On MySQL and MariaDB, `TEXT` is limited to 64 KB. Saving a bigger snapshot fails
+with the `Data too long for column 'state'` error.
+If you need bigger snapshots, set the column type to `LONGTEXT`:
+
+```java
+JaversSqlRepository sqlRepository = SqlRepositoryBuilder
+        .sqlRepository()
+        .withConnectionProvider(connectionProvider)
+        .withDialect(DialectName.MYSQL)
+        .withSnapshotStateColumnType("LONGTEXT").build();
+```
+
+In the [Spring Boot starter for SQL](/documentation/spring-boot-integration/#Javers-SQL-Repository),
+use the `javers.sqlSnapshotStateColumnType` property.
+
+The column type is used only when JaVers creates the `jv_snapshot` table.
+If the table already exists, change the type manually:
+
+```sql
+ALTER TABLE jv_snapshot MODIFY state LONGTEXT;
+```
+
 
 <h2 id="redis-db">Redis</h2>
 
