@@ -6,6 +6,55 @@ submenu: release-notes
 ---
 
 
+### 8.0.0
+not released yet
+* [1526](https://github.com/javers/javers/pull/1526)
+  **Display names of Entities**<br/>
+  New `@DisplayName` annotation marks properties which make up a human-readable name of an Entity.
+  When no property is annotated, JaVers guesses them (`firstName` + `lastName`, `name`, `title`, ...).
+  Can be set explicitly with `EntityDefinitionBuilder.withDisplayNamePropertyNames()`.
+  `CdoSnapshot.getDisplayName()` returns the display name as it was at the snapshot's version,
+  with fallback to the type name and the Id, e.g. `Employee 1`.
+* [1527](https://github.com/javers/javers/pull/1527)
+  **Snapshot version on each Change**<br/>
+  New `Change.getSnapshotVersionAfterChange()` returns the version of the affected object's snapshot
+  from the change's commit, the state after the change. Filled for changes from `javers.findChanges()`
+  and from `javers.commit()`, empty for `javers.compare()`.
+  A Value Object change gets the Value Object's own version, `ObjectRemoved` gets the terminal snapshot's version.
+* [1543](https://github.com/javers/javers/pull/1543)
+  **Are there more Changes to load?**<br/>
+  New `Changes.getNextSnapshot()` tells if `javers.findChanges()` cut off some Changes
+  because of the query's `limit()`. When it's empty, there are no more Changes matching the query.
+  It doesn't cost an extra query to the database.
+* [1540](https://github.com/javers/javers/pull/1540)
+  **Faster queries on a big history, in SQL and MongoDB**<br/>
+  In SQL, `byClass(...).withChildValueObjects()` queries are faster, without any schema change.
+  In MongoDB, snapshots are now sorted by commit date, using a new index.
+* [1543](https://github.com/javers/javers/pull/1543)
+  Fixed `limit()` and `skip()` in SQL queries for a single object, when its row in the `jv_global_id` table is duplicated.
+  Previously, `limit(1)` could return two snapshots.
+
+**Before you upgrade**
+
+* **MongoDB, new index.** JaVers creates it on the first application start.
+  It took 9 to 16 seconds for 3 million snapshots in our tests.
+  If you have turned off schema management in JaVers, or your application is killed because of a startup timeout,
+  create the index manually:
+
+```
+db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 })
+```
+
+* **MongoDB, order of results.** If you use sequential commit ids (the default),
+  the order can change when commit dates and commit ids disagree,
+  for example when several servers have different clocks.
+* **Constructors.** `NewObject`, `ObjectRemoved` and `PropertyChangeMetadata` constructors
+  now take `SnapshotSource` instead of `CommitMetadata`. It matters only if you create these objects
+  or extend `Change` directly. Custom comparators which create `PropertyChange`s
+  from the given `PropertyChangeMetadata` are not affected.
+* **Java serialization.** JaVers objects, like `Changes`, serialized with Java serialization in an older version, for example in a cache,
+  can't be read in 8.0. Clear such a cache when you upgrade. Data in JaversRepository is not affected.
+
 ### 7.14.2
 released on 2026-12-25
 * [934](https://github.com/javers/javers/issues/934) (duplicate: [1174](https://github.com/javers/javers/issues/1174))
