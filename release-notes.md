@@ -31,8 +31,8 @@ not released yet
   In SQL, `byClass(...).withChildValueObjects()` queries are faster, without any schema change.
   In MongoDB, snapshots are now sorted by commit date, using a new index.
 * [1543](https://github.com/javers/javers/pull/1543)
-  Fixed `limit()` and `skip()` in SQL queries for a single object, when its row in the `jv_global_id` table is duplicated.
-  Previously, `limit(1)` could return two snapshots.
+  Fixed `limit()` and `skip()` in SQL queries for a single object.
+  In rare cases, `limit(1)` could return two snapshots.
 * [1545](https://github.com/javers/javers/pull/1545)
   **`findChanges()` returns only Changes matching the query**<br/>
   Fixed two cases when `javers.findChanges()` returned Changes that the query didn't ask for:
