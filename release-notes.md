@@ -56,12 +56,6 @@ db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 
 * **MongoDB, order of results.** If you use sequential commit ids (the default),
   the order can change when commit dates and commit ids disagree,
   for example when several servers have different clocks.
-* **Constructors.** `NewObject`, `ObjectRemoved` and `PropertyChangeMetadata` constructors
-  now take `SnapshotSource` instead of `CommitMetadata`.
-  In `NewObject` and `ObjectRemoved`, pass the object and `SnapshotSource` directly, or `null`, instead of an `Optional`.
-  It matters only if you create these objects
-  or extend `Change` directly. Custom comparators which create `PropertyChange`s
-  from the given `PropertyChangeMetadata` are not affected.
 * **JSON.** A `Change` serialized to JSON has a new field, `snapshotVersionAfterChange`.
   It matters only if you compare this JSON or parse it strictly.
 * **Java serialization.** JaVers objects, like `Changes`, serialized with Java serialization in an older version, for example in a cache,
