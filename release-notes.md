@@ -35,12 +35,12 @@ not released yet
   In rare cases, `limit(1)` could return two snapshots.
 * [1545](https://github.com/javers/javers/pull/1545)
   **`findChanges()` returns only Changes matching the query**<br/>
-  Fixed two cases when `javers.findChanges()` returned Changes that the query didn't ask for:
-  * `byInstanceId(...).withChildValueObjects()`, when only Value Objects matched the query,
-    also returned the latest Changes of their owner Entity, ignoring the query's filters, `skip()` and `limit()`.
+  Fixed two bugs in `javers.findChanges()`:
+  * `byInstanceId(...).withChildValueObjects()` could also return the latest Changes of the owner Entity,
+    ignoring the query's filters and limit.
     For example, with `byAuthor("ann")`, you could get a Change made by another author.
-  * `anyDomainObject().withChangedProperty("salary")` also returned Changes of other properties, `NewObject` and `ObjectRemoved`.
-    Now it works like queries by id and by class. `byValueObject(...)` also returned Changes of other properties.
+  * `withChangedProperty("salary")` didn't work properly in `anyDomainObject()` and `byValueObject()` queries.
+    Now, they return only Changes of the given property, like queries by id and by class.
 
 **Before you upgrade**
 
