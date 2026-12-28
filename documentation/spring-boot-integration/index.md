@@ -149,7 +149,8 @@ javers:
   sqlCommitPropertyTableName: jv_commit_property
   sqlGlobalIdSequenceName: jv_global_id_pk_seq
   sqlCommitSequenceName: jv_commit_pk_seq
-  sqlSnapshotSequenceName: 'jv_snapshot_pk_seq
+  sqlSnapshotSequenceName: jv_snapshot_pk_seq
+  sqlSnapshotStateColumnType:
 ```
 
 When `sqlSequenceAllocationEnabled` is `true` (the default), JaVers pre-allocates a block of
@@ -157,6 +158,10 @@ When `sqlSequenceAllocationEnabled` is `true` (the default), JaVers pre-allocate
 Set it to `false` in setups where a single JaVers instance serves multiple databases
 at runtime, or after a database restore where sequences may have jumped backwards — in those cases
 pre-allocation can cause primary key conflicts.
+
+When `sqlSnapshotStateColumnType` is empty (the default), JaVers uses the proper column type for your SQL dialect.
+Override it only if you have a good reason,
+see [Snapshot state column type](/documentation/repository-configuration/#snapshot-state-column-type).
 
 #### Transaction management in the SQL starter
 

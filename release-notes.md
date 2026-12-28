@@ -6,6 +6,21 @@ submenu: release-notes
 ---
 
 
+### 7.15.0
+released on 2026-12-28
+* [1475](https://github.com/javers/javers/issues/1475)
+    New property for the SQL type of the `state` column in the snapshot table.
+    On MySQL, this column is created as `TEXT`, which is limited to 64 KB.
+    Now, you can use `LONGTEXT` to save bigger snapshots. The default type is not changed.
+    See [Snapshot state column type](/documentation/repository-configuration/#snapshot-state-column-type),
+    also for how to alter an existing table.
+    Contributed by [rcolman6](https://github.com/rcolman6).
+
+```yaml
+javers:
+  sqlSnapshotStateColumnType: LONGTEXT
+```
+
 ### 7.14.2
 released on 2026-12-25
 * [934](https://github.com/javers/javers/issues/934) (duplicate: [1174](https://github.com/javers/javers/issues/1174))
