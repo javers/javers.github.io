@@ -39,8 +39,8 @@ not released yet
   * `byInstanceId(...).withChildValueObjects()`, when only Value Objects matched the query,
     also returned the latest Changes of their owner Entity, ignoring the query's filters, `skip()` and `limit()`.
     For example, with `byAuthor("ann")`, you could get a Change made by another author.
-  * `anyDomainObject().withChangedProperty("salary")` also returned Changes of other properties.
-    The same for `byValueObject(...)`.
+  * `anyDomainObject().withChangedProperty("salary")` also returned Changes of other properties, and `NewObject`.
+    Now it works like queries by id and by class. `byValueObject(...)` also returned Changes of other properties.
 
 **Before you upgrade**
 
