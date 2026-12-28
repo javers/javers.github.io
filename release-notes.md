@@ -33,6 +33,14 @@ not released yet
 * [1543](https://github.com/javers/javers/pull/1543)
   Fixed `limit()` and `skip()` in SQL queries for a single object, when its row in the `jv_global_id` table is duplicated.
   Previously, `limit(1)` could return two snapshots.
+* [1545](https://github.com/javers/javers/pull/1545)
+  **`findChanges()` returns only Changes matching the query**<br/>
+  Fixed two cases when `javers.findChanges()` returned Changes that the query didn't ask for:
+  * `byInstanceId(...).withChildValueObjects()`, when only Value Objects matched the query,
+    also returned the latest Changes of their owner Entity, ignoring the query's filters, `skip()` and `limit()`.
+    For example, with `byAuthor("ann")`, you could get a Change made by another author.
+  * `anyDomainObject().withChangedProperty("salary")` also returned Changes of other properties.
+    The same for `byValueObject(...)`.
 
 **Before you upgrade**
 
@@ -48,6 +56,9 @@ db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 
 * **MongoDB, order of results.** If you use sequential commit ids (the default),
   the order can change when commit dates and commit ids disagree,
   for example when several servers have different clocks.
+* **Fewer Changes from `findChanges()`.** In the two cases fixed in [1545](https://github.com/javers/javers/pull/1545),
+  Changes that don't match the query are no longer returned.
+  `findSnapshots()` and `findShadows()` work as before.
 * **Constructors.** `NewObject`, `ObjectRemoved` and `PropertyChangeMetadata` constructors
   now take `SnapshotSource` instead of `CommitMetadata`. It matters only if you create these objects
   or extend `Change` directly. Custom comparators which create `PropertyChange`s
