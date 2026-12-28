@@ -39,7 +39,7 @@ not released yet
   * `byInstanceId(...).withChildValueObjects()`, when only Value Objects matched the query,
     also returned the latest Changes of their owner Entity, ignoring the query's filters, `skip()` and `limit()`.
     For example, with `byAuthor("ann")`, you could get a Change made by another author.
-  * `anyDomainObject().withChangedProperty("salary")` also returned Changes of other properties, and `NewObject`.
+  * `anyDomainObject().withChangedProperty("salary")` also returned Changes of other properties, `NewObject` and `ObjectRemoved`.
     Now it works like queries by id and by class. `byValueObject(...)` also returned Changes of other properties.
 
 **Before you upgrade**
@@ -57,9 +57,13 @@ db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 
   the order can change when commit dates and commit ids disagree,
   for example when several servers have different clocks.
 * **Constructors.** `NewObject`, `ObjectRemoved` and `PropertyChangeMetadata` constructors
-  now take `SnapshotSource` instead of `CommitMetadata`. It matters only if you create these objects
+  now take `SnapshotSource` instead of `CommitMetadata`.
+  In `NewObject` and `ObjectRemoved`, pass the object and `SnapshotSource` directly, or `null`, instead of an `Optional`.
+  It matters only if you create these objects
   or extend `Change` directly. Custom comparators which create `PropertyChange`s
   from the given `PropertyChangeMetadata` are not affected.
+* **JSON.** A `Change` serialized to JSON has a new field, `snapshotVersionAfterChange`.
+  It matters only if you compare this JSON or parse it strictly.
 * **Java serialization.** JaVers objects, like `Changes`, serialized with Java serialization in an older version, for example in a cache,
   can't be read in 8.0.0. Clear such a cache when you upgrade. Data in JaversRepository is not affected.
 
