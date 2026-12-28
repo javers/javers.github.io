@@ -56,9 +56,6 @@ db.jv_snapshots.createIndex({ "commitMetadata.commitDateInstant": -1, "_id": -1 
 * **MongoDB, order of results.** If you use sequential commit ids (the default),
   the order can change when commit dates and commit ids disagree,
   for example when several servers have different clocks.
-* **Fewer Changes from `findChanges()`.** In the two cases fixed in [1545](https://github.com/javers/javers/pull/1545),
-  Changes that don't match the query are no longer returned.
-  `findSnapshots()` and `findShadows()` work as before.
 * **Constructors.** `NewObject`, `ObjectRemoved` and `PropertyChangeMetadata` constructors
   now take `SnapshotSource` instead of `CommitMetadata`. It matters only if you create these objects
   or extend `Change` directly. Custom comparators which create `PropertyChange`s
