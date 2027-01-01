@@ -6,6 +6,15 @@ submenu: release-notes
 ---
 
 
+### 7.15.1
+released on 2026-12-31
+* [1542](https://github.com/javers/javers/pull/1542)
+    `commit()` is much faster when a large object graph, with thousands of objects, is committed again.
+    Previously, the time spent on finding the previous snapshots was growing with the square of the number of objects.
+    For example, committing a change in 16,000 Value Objects to the in-memory repository
+    took 11.7 s and now it takes 0.4 s.
+    Contributed by [naslouby-salahe](https://github.com/naslouby-salahe).
+
 ### 7.15.0
 released on 2026-12-28
 * [1475](https://github.com/javers/javers/issues/1475)
